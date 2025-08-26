@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Monster - The Living Nightmare</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+        
+        body {
+            font-family: 'Creepster', cursive;
+            background: radial-gradient(circle, #0a0a0a 0%, #1a0a0a 50%, #000 100%);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="red" opacity="0.7"/></svg>') 10 10, auto;
+        }
+
+        .nightmare-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 0, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.4) 0%, transparent 50%),
+                linear-gradient(45deg, rgba(25, 25, 25, 0.8) 0%, rgba(0, 0, 0, 0.9) 100%);
+            animation: atmosphericPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes atmosphericPulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(139, 0, 0, 0.7);
+            border-radius: 50%;
+            animation: floatParticle 6s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .monster-container {
+            position: relative;
+            display: inline-block;
+            animation: monsterFloat 3s ease-in-out infinite, breathe 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+            transition: all 0.3s ease;
+        }
+
+        @keyframes monsterFloat {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-10px) rotateZ(1deg); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .monster-img {
+            max-width: 400px;
+            max-height: 500px;
+            object-fit: contain;
+            transition: all 0.5s ease;
+            animation: glowingEyes 3s ease-in-out infinite;
+        }
+
+        @keyframes glowingEyes {
+            0%, 100% { filter: brightness(1) contrast(1.1); }
+            50% { filter: brightness(1.3) contrast(1.3) drop-shadow(0 0 15px #ff0000); }
+        }
+
+        .screen-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) translateY(-2px); }
+            75% { transform: translateX(5px) translateY(2px); }
+        }
+
+        .blood-splatter {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #8B0000;
+            border-radius: 50%;
+            animation: bloodSplat 1.5s ease-out forwards;
+            z-index: 10;
+        }
+
+        @keyframes bloodSplat {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.5) rotate(360deg) translateY(-100px);
+            }
+        }
+
+        .formula-particle {
+            position: absolute;
+            color: #ff4444;
+            font-size: 18px;
+            font-weight: bold;
+            animation: formulaFly 2.5s ease-out forwards;
+            text-shadow: 0 0 10px #ff0000;
+            z-index: 10;
+        }
+
+        @keyframes formulaFly {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1.2) rotate(90deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.3) rotate(720deg) translate(300px, -200px);
+            }
+        }
+
+        .hp-bar {
+            background: linear-gradient(90deg, #ff0000 0%, #8B0000 100%);
+            height: 25px;
+            border-radius: 15px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5), 0 0 15px rgba(255,0,0,0.5);
+            transition: all 0.3s ease;
+            animation: hpPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes hpPulse {
+            0%, 100% { box-shadow: inset 0 2px 5px rgba(0,0,0,0.5), 0 0 15px rgba(255,0,0,0.5); }
+            50% { box-shadow: inset 0 2px 5px rgba(0,0,0,0.5), 0 0 25px rgba(255,0,0,0.8); }
+        }
+
+        .attack-btn {
+            background: linear-gradient(45deg, #8B0000, #FF0000);
+            border: 3px solid #FFD700;
+            color: white;
+            font-size: 20px;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            box-shadow: 0 5px 15px rgba(139,0,0,0.5);
+            animation: buttonGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% { box-shadow: 0 5px 15px rgba(139,0,0,0.5); }
+            50% { box-shadow: 0 5px 25px rgba(255,0,0,0.8); }
+        }
+
+        .attack-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255,0,0,0.8);
+        }
+
+        .attack-btn:active {
+            transform: scale(0.95);
+        }
+
+        .dialogue-box {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #8B0000;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px;
+            color: #FFD700;
+            text-align: center;
+            font-size: 18px;
+            animation: dialoguePulse 3s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(139,0,0,0.5);
+        }
+
+        @keyframes dialoguePulse {
+            0%, 100% { border-color: #8B0000; }
+            50% { border-color: #FF0000; }
+        }
+
+        .title-text {
+            font-family: 'Nosifer', cursive;
+            color: #FF0000;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            animation: titleFlicker 2s ease-in-out infinite;
+        }
+
+        @keyframes titleFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(139,0,0,0.9) 0%, rgba(0,0,0,1) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease;
+        }
+
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .game-area {
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        .monster-damage {
+            animation: damageFlash 0.3s ease-in-out;
+        }
+
+        @keyframes damageFlash {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(2) saturate(2); }
+        }
+
+        .victory-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(0,100,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            color: #90EE90;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+    <div class="nightmare-bg"></div>
+    
+    <div class="floating-particles" id="particles"></div>
+
+    <!-- Start Screen -->
+    <div class="start-screen" id="startScreen">
+        <h1 class="title-text text-6xl mb-8 text-center">
+            <i class="fas fa-skull"></i> MATHS MONSTER <i class="fas fa-skull"></i>
+        </h1>
+        <p class="text-xl mb-8 text-center text-red-300">The nightmare has awakened...</p>
+        <button class="attack-btn text-2xl py-4 px-8" onclick="startGame()">
+            <i class="fas fa-play"></i> ENTER THE NIGHTMARE
+        </button>
+    </div>
+
+    <!-- Game Area -->
+    <div class="game-area hidden" id="gameArea">
+        <div class="text-center py-4">
+            <h1 class="title-text text-4xl mb-4">⚔️ DEFEAT THE MATHS MONSTER ⚔️</h1>
+            
+            <!-- HP Bar -->
+            <div class="max-w-md mx-auto mb-6">
+                <div class="bg-gray-800 p-2 rounded-lg">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span>Monster HP</span>
+                        <span id="hpText">100/100</span>
+                    </div>
+                    <div class="bg-gray-700 rounded-full h-6 overflow-hidden">
+                        <div class="hp-bar rounded-full transition-all duration-500" id="hpBar" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dialogue Box -->
+            <div class="dialogue-box max-w-2xl mx-auto" id="dialogue">
+                The ancient mathematics monster has awakened from its eternal slumber...
+            </div>
+
+            <!-- Monster Display -->
+            <div class="flex justify-center my-8" id="monsterArea">
+                <div class="monster-container" id="monsterContainer">
+                    <img class="monster-img" id="monsterImage" 
+                         src="https://page.gensparksite.com/v1/base64_upload/d89d8a88f13a6a426aa34690e0235ce7" 
+                         alt="Maths Monster">
+                </div>
+            </div>
+
+            <!-- Attack Button -->
+            <button class="attack-btn mb-8" id="attackBtn" onclick="attackMonster()">
+                <i class="fas fa-sword"></i> ATTACK WITH STICK <i class="fas fa-sword"></i>
+            </button>
+
+            <!-- Stats -->
+            <div class="text-center text-sm text-gray-400">
+                <p>Hits Delivered: <span id="hitCounter">0</span> / 42</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="victory-screen" id="victoryScreen">
+        <h1 class="text-6xl mb-8 text-center">💀 VICTORY 💀</h1>
+        <p class="text-2xl mb-8 text-center">The monster is gone... but not MATHS.</p>
+        <button class="attack-btn" onclick="restartGame()">
+            <i class="fas fa-redo"></i> FACE THE NIGHTMARE AGAIN
+        </button>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bgMusic" loop>
+        <source src="https://page.gensparksite.com/get_upload_url/c457ff1343727e28aeb861d575f655ace185045d7602ed2c775a7470a45cd98c/default/2bbd420a-58b4-45dd-b9b4-d97799ec5f84" type="audio/mpeg">
+    </audio>
+    <audio id="screamSound">
+        <source src="https://page.gensparksite.com/get_upload_url/c457ff1343727e28aeb861d575f655ace185045d7602ed2c775a7470a45cd98c/default/ad7c7c25-425a-4d9d-8338-64cbba941734" type="audio/mpeg">
+    </audio>
+    <audio id="returnSound">
+        <source src="https://page.gensparksite.com/get_upload_url/c457ff1343727e28aeb861d575f655ace185045d7602ed2c775a7470a45cd98c/default/db859386-4019-4ad8-8ea7-37c25225f4e6" type="audio/mpeg">
+    </audio>
+    <audio id="roarSound">
+        <source src="https://page.gensparksite.com/get_upload_url/c457ff1343727e28aeb861d575f655ace185045d7602ed2c775a7470a45cd98c/default/28ee65f8-9582-4b6d-bc54-d67316d3e8c1" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Game State
+        let gameState = {
+            hp: 100,
+            hits: 0,
+            currentPhase: 0,
+            isGameActive: false
+        };
+
+        // Monster images for different phases
+        const monsterImages = [
+            "https://page.gensparksite.com/v1/base64_upload/d89d8a88f13a6a426aa34690e0235ce7", // Phase 0: Full health
+            "https://page.gensparksite.com/v1/base64_upload/cfae71d1cf821d5f2565ec1b5564affb", // Phase 1: Damaged
+            "https://page.gensparksite.com/v1/base64_upload/514d5010e106774eed7c283ba380f7b7", // Phase 2: Weakened
+            "https://page.gensparksite.com/v1/base64_upload/e1bd0ed6f0f7651e8d2fdf9a7be4910a"  // Phase 3: Near death
+        ];
+
+        // Math formulas for particles
+        const mathFormulas = [
+            "x²+2y=9", "∑(n+1)", "a²+b²=c²", "log(x)", "√(y+7)",
+            "∫f(x)dx", "π×r²", "e^(iπ)+1=0", "sin²θ+cos²θ=1", "lim→∞",
+            "f'(x)", "∇²φ=0", "ax+b=0", "y=mx+c", "det(A)"
+        ];
+
+        // Dialogue for different phases
+        const dialogues = [
+            "The ancient mathematics monster has awakened from its eternal slumber...",
+            "The monster screams in mathematical fury! Blood begins to drip...",
+            "Formulas of pain spill from its wounds! It grows more aggressive!",
+            "The creature weakens but fights with desperate rage!",
+            "The monster roars its final threat before collapse!",
+            "Victory! The nightmare ends... but mathematics is eternal."
+        ];
+
+        // Initialize particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 6 + 's';
+                    particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+                    particlesContainer.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 10000);
+                }, i * 300);
+            }
+        }
+
+        // Start the game
+        function startGame() {
+            const startScreen = document.getElementById('startScreen');
+            const gameArea = document.getElementById('gameArea');
+            const bgMusic = document.getElementById('bgMusic');
+            
+            startScreen.classList.add('fade-out');
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                gameArea.classList.remove('hidden');
+                gameState.isGameActive = true;
+                
+                // Start background music
+                bgMusic.play().catch(e => console.log('Audio autoplay prevented'));
+                
+                // Start particle effects
+                setInterval(createParticles, 3000);
+                createParticles();
+            }, 1000);
+        }
+
+        // Create blood splatter effect
+        function createBloodSplatter(x, y) {
+            for (let i = 0; i < 5; i++) {
+                const splatter = document.createElement('div');
+                splatter.className = 'blood-splatter';
+                splatter.style.left = (x + Math.random() * 100 - 50) + 'px';
+                splatter.style.top = (y + Math.random() * 100 - 50) + 'px';
+                document.body.appendChild(splatter);
+                
+                setTimeout(() => splatter.remove(), 1500);
+            }
+        }
+
+        // Create formula particle effect
+        function createFormulaParticle(x, y) {
+            const formula = document.createElement('div');
+            formula.className = 'formula-particle';
+            formula.textContent = mathFormulas[Math.floor(Math.random() * mathFormulas.length)];
+            formula.style.left = x + 'px';
+            formula.style.top = y + 'px';
+            document.body.appendChild(formula);
+            
+            setTimeout(() => formula.remove(), 2500);
+        }
+
+        // Screen shake effect
+        function shakeScreen() {
+            document.body.classList.add('screen-shake');
+            setTimeout(() => document.body.classList.remove('screen-shake'), 500);
+        }
+
+        // Update monster appearance
+        function updateMonsterPhase() {
+            const monster = document.getElementById('monsterImage');
+            const container = document.getElementById('monsterContainer');
+            
+            let newPhase = 0;
+            if (gameState.hits >= 30) newPhase = 3;
+            else if (gameState.hits >= 20) newPhase = 2;
+            else if (gameState.hits >= 10) newPhase = 1;
+            
+            if (newPhase !== gameState.currentPhase) {
+                gameState.currentPhase = newPhase;
+                monster.src = monsterImages[newPhase];
+                
+                // Add damage flash effect
+                container.classList.add('monster-damage');
+                setTimeout(() => container.classList.remove('monster-damage'), 300);
+            }
+        }
+
+        // Attack the monster
+        function attackMonster() {
+            if (!gameState.isGameActive) return;
+            
+            gameState.hits++;
+            gameState.hp = Math.max(0, 100 - (gameState.hits * 100 / 42));
+            
+            // Update UI
+            document.getElementById('hpText').textContent = `${Math.ceil(gameState.hp)}/100`;
+            document.getElementById('hpBar').style.width = gameState.hp + '%';
+            document.getElementById('hitCounter').textContent = gameState.hits;
+            
+            // Screen shake and effects
+            shakeScreen();
+            
+            // Monster movement (dodge effect)
+            const container = document.getElementById('monsterContainer');
+            const dodgeX = (Math.random() - 0.5) * 100;
+            const dodgeY = (Math.random() - 0.5) * 20;
+            container.style.transform = `translate(${dodgeX}px, ${dodgeY}px)`;
+            setTimeout(() => {
+                container.style.transform = '';
+            }, 300);
+            
+            // Blood splatter from hit point
+            const monsterArea = document.getElementById('monsterArea');
+            const rect = monsterArea.getBoundingClientRect();
+            createBloodSplatter(rect.left + rect.width/2, rect.top + rect.height/2);
+            
+            // Update monster phase
+            updateMonsterPhase();
+            
+            // Sound effects and dialogue based on hits
+            const dialogue = document.getElementById('dialogue');
+            
+            if (gameState.hits === 1) {
+                dialogue.textContent = dialogues[1];
+                document.getElementById('screamSound').play().catch(e => {});
+            } else if (gameState.hits === 10) {
+                dialogue.textContent = dialogues[1];
+                document.getElementById('screamSound').play().catch(e => {});
+            } else if (gameState.hits === 20) {
+                dialogue.textContent = dialogues[2];
+                document.getElementById('roarSound').play().catch(e => {});
+                // Start formula particles
+                setInterval(() => {
+                    if (gameState.hp > 0 && gameState.hits >= 20) {
+                        const rect = monsterArea.getBoundingClientRect();
+                        createFormulaParticle(
+                            rect.left + Math.random() * rect.width,
+                            rect.top + Math.random() * rect.height
+                        );
+                    }
+                }, 1000);
+            } else if (gameState.hits === 30) {
+                dialogue.textContent = dialogues[3];
+                document.getElementById('roarSound').play().catch(e => {});
+            } else if (gameState.hits === 35) {
+                dialogue.textContent = dialogues[4];
+                document.getElementById('roarSound').play().catch(e => {});
+            } else if (gameState.hits === 39) {
+                dialogue.textContent = "I... WILL... RETURN!";
+                document.getElementById('returnSound').play().catch(e => {});
+            } else if (gameState.hits >= 42) {
+                // Victory!
+                gameState.isGameActive = false;
+                dialogue.textContent = dialogues[5];
+                
+                // Hide monster
+                setTimeout(() => {
+                    document.getElementById('monsterContainer').style.opacity = '0';
+                    setTimeout(showVictory, 2000);
+                }, 1000);
+            }
+            
+            // Create formula particles after hit 20
+            if (gameState.hits >= 20 && gameState.hp > 0) {
+                const rect = monsterArea.getBoundingClientRect();
+                createFormulaParticle(
+                    rect.left + Math.random() * rect.width,
+                    rect.top + Math.random() * rect.height
+                );
+            }
+            
+            // Change HP bar color based on health
+            const hpBar = document.getElementById('hpBar');
+            if (gameState.hp <= 25) {
+                hpBar.style.background = 'linear-gradient(90deg, #ff6b6b 0%, #ff0000 100%)';
+            } else if (gameState.hp <= 50) {
+                hpBar.style.background = 'linear-gradient(90deg, #ffaa00 0%, #ff6600 100%)';
+            }
+        }
+
+        // Show victory screen
+        function showVictory() {
+            document.getElementById('gameArea').classList.add('hidden');
+            document.getElementById('victoryScreen').style.display = 'flex';
+            document.getElementById('bgMusic').pause();
+        }
+
+        // Restart the game
+        function restartGame() {
+            // Reset game state
+            gameState = {
+                hp: 100,
+                hits: 0,
+                currentPhase: 0,
+                isGameActive: false
+            };
+            
+            // Reset UI
+            document.getElementById('hpText').textContent = '100/100';
+            document.getElementById('hpBar').style.width = '100%';
+            document.getElementById('hpBar').style.background = 'linear-gradient(90deg, #ff0000 0%, #8B0000 100%)';
+            document.getElementById('hitCounter').textContent = '0';
+            document.getElementById('dialogue').textContent = dialogues[0];
+            document.getElementById('monsterImage').src = monsterImages[0];
+            document.getElementById('monsterContainer').style.opacity = '1';
+            
+            // Show game area
+            document.getElementById('victoryScreen').style.display = 'none';
+            document.getElementById('gameArea').classList.remove('hidden');
+            
+            gameState.isGameActive = true;
+            document.getElementById('bgMusic').play().catch(e => {});
+        }
+
+        // Initialize the game
+        document.addEventListener('DOMContentLoaded', function() {
+            // Preload audio
+            const audios = ['bgMusic', 'screamSound', 'returnSound', 'roarSound'];
+            audios.forEach(id => {
+                const audio = document.getElementById(id);
+                audio.load();
+            });
+        });
+    </script>
+</body>
+</html>
